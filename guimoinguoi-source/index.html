@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đêm Chia Tay — Gửi Ngàn Lời Cảm Ơn</title>
+  <meta name="description" content="Góc kỷ niệm & lời cảm ơn gửi đại gia đình">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  <header class="hero">
+    <div class="sparkle">✦</div>
+    <h1>Đêm Chia Tay</h1>
+    <p>Góc kỷ niệm &amp; lời cảm ơn gửi đại gia đình</p>
+    <nav class="actions">
+      <button id="addBalloonBtn">＋ Thêm bóng chat</button>
+      <button id="lanternBtn">🏮 Thả đèn chúc phúc</button>
+      <button id="slideshowBtn">✨ Chế độ trình chiếu</button>
+      <button id="resetBtn">↺ Mẫu gốc</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="thankyou-card">
+      <div class="section-title">
+        <span>✏️</span>
+        <h2>Chỉnh sửa lời cảm ơn</h2>
+      </div>
+      <div id="editor" class="editable" contenteditable="true">
+        <p>Đang chỉnh sửa — bấm trực tiếp vào chữ để gõ 💾 Lưu lại</p>
+      </div>
+      <p class="hint">💡 Bấm vào bất kỳ bóng chat nào xung quanh để đọc trọn vẹn • Bấm vào ảnh để phóng to rõ nét.</p>
+    </section>
+
+    <section id="balloonStage" class="stage" aria-label="Các bóng chat kỷ niệm"></section>
+  </main>
+
+  <div id="viewer" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" id="closeViewer">✕</button>
+      <div id="viewerContent"></div>
+      <div class="pager">
+        <button id="prevBtn">← Trước</button>
+        <button id="nextBtn">Sau →</button>
+      </div>
+      <div class="viewer-actions">
+        <button id="editCurrent">✏️ Sửa</button>
+        <button id="deleteCurrent" class="danger">🗑️ Xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="balloonModal" class="modal hidden">
+    <div class="modal-card form-card">
+      <button class="close" id="closeBalloon">✕</button>
+      <h2>Thêm bóng chat kỷ niệm</h2>
+      <form id="balloonForm">
+        <label>Tên đồng nghiệp *<input name="name" required placeholder="VD: Anh Minh, Chị Lan..."></label>
+        <label>Vai trò / Nhóm<input name="role" placeholder="VD: Tech Lead, Team Marketing..."></label>
+        <label>Biểu tượng đại diện
+          <select name="icon">
+            <option>💬</option><option>🌟</option><option>❤️</option><option>🌸</option><option>🎉</option><option>🏮</option>
+          </select>
+        </label>
+        <label>Tông màu bóng chat
+          <select name="tone"><option value="rose">Hồng</option><option value="blue">Xanh</option><option value="gold">Vàng</option><option value="mint">Xanh mint</option></select>
+        </label>
+        <label>Lời nhắn kỷ niệm ngắn (hiển thị khi mở bóng chat)<input name="short" placeholder="VD: Người anh luôn thức cùng mình mỗi mùa release..."></label>
+        <label>Nội dung đoạn chat *
+          <textarea name="chat" required rows="6" placeholder="Nhập nội dung đoạn chat..."></textarea>
+        </label>
+        <button type="button" id="addLineBtn" class="secondary">＋ Thêm dòng tin nhắn</button>
+        <div id="extraLines"></div>
+        <div class="form-actions">
+          <button type="button" id="cancelBalloon">Hủy</button>
+          <button type="submit" class="primary">💾 Lưu bóng chat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="lanterns" aria-hidden="true"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
